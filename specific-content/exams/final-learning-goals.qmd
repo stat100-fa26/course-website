@@ -1,0 +1,377 @@
+---
+title: "Final Exam Learning Goals"
+subtitle: "STAT 100, Fall 2026"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    embed-resources: true
+lang: en
+---
+
+Use this page as a checklist while you study.
+The goals are listed lecture by lecture.
+For each goal, ask yourself: "Could I do this on paper, without notes, for a study or data set I have never seen?"
+
+## About the final exam
+
+- The final exam is 3 hours long.
+- It is cumulative, but most of it is on Lecture 6A and later (everything after the midterm).
+- You will **not write code**. You will read and interpret output that R produced: tables, model summaries, and plots.
+- There are no calculators and no cheat sheet. Any arithmetic will be simple enough to do by hand.
+- Expect real studies and real data sets, just like in class.
+
+## Formulas to know from memory
+
+You will not be given a formula sheet. Know how to use each of these, and what each symbol means.
+
+**Probability**
+
+- Complement rule: $P(A^c) = 1 - P(A)$
+- Addition rule: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$
+- Independent events: $P(A \cap B) = P(A) \times P(B)$
+- Conditional probability: $P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$
+
+**Normal distribution**
+
+- z-score: $z = \dfrac{\text{value} - \text{mean}}{\text{standard deviation}}$
+- The 68-95-99.7 rule
+
+**Regression**
+
+- Slope: $b_1 = r \times \dfrac{s_y}{s_x}$
+- Intercept: $b_0 = \bar{y} - b_1 \bar{x}$
+- Fitted line: $\hat{y} = b_0 + b_1 x$
+- Residual: $e_i = y_i - \hat{y}_i$ (observed minus expected)
+- Interval: estimate $\pm$ margin of error
+
+**Logistic regression**
+
+- Odds: $\text{odds} = \dfrac{\pi}{1 - \pi}$
+- Model: $\log\left(\dfrac{\pi}{1 - \pi}\right) = \beta_0 + \beta_1 x$
+- $e^{b_1}$ is the number the odds are multiplied by for a one-unit increase in $x$
+- From a confusion matrix: accuracy, sensitivity, and specificity
+
+You will **not** need to calculate standard errors, margins of error, posterior distributions, or anything that needs a calculator (such as $e^{x}$ or a logarithm). When you need one of these, it will be given to you. You can always leave number $e$ as $e$.
+
+# Before the midterm
+
+These lectures are a smaller part of the final exam.
+You no longer need to write code from them, but the **concepts** are still relevant.
+What stays important is everything you need in order to **read a statistical study**: knowing what the data are, what the variables are, what problems the data can have, and what a table or plot is telling you.
+
+## Lecture 1B: Introduction to the Toolkit
+
+- Classify a research question as descriptive, comparative, relational, or predictive.
+- Explain why we use tools such as R, Quarto, and Git/GitHub: so that an analysis can be repeated and checked by others.
+
+*Not on the final:* R syntax, Quarto syntax, Git steps.
+
+## Lecture 2B: Introduction to Data
+
+- Given a description or the first few rows of a data frame, say what each row (observation) represents and what the variables are.
+- Use data documentation to find out what a variable means and how it was measured.
+- Classify a variable as numeric (discrete or continuous) or categorical (nominal or ordinal), and recognize a binary variable.
+- Explain why a variable stored as a number is not always a numerical variable (for example, a phone number).
+- Interpret counts and proportions for a categorical variable.
+- Interpret the mean, median, quartiles (Q1, Q3), interquartile range, minimum, maximum, standard deviation, and variance of a numerical variable.
+- Decide whether the mean or the median describes a typical value better, and explain what a difference between the two suggests about the shape of the distribution.
+- Recognize that missing values (`NA`) affect summaries, and ask how a study handled them.
+
+## Lecture 3A: Data Visualization
+
+- Identify the type of a plot (bar plot, stacked, standardized, or dodged bar plot, histogram, boxplot, side-by-side boxplot, scatterplot) and say which variables are shown on which axis, color, shape, or size.
+- Choose a suitable plot type for the number and types of variables.
+- Describe the distribution in a histogram: shape (symmetric, left-skewed, right-skewed), center, spread, and unusual values.
+- Read a boxplot: median, Q1, Q3, IQR, whiskers, and potential outliers (more than 1.5 × IQR below Q1 or above Q3).
+- Describe the relationship in a scatterplot: direction, form (linear or not), strength, and unusual points.
+- Compare groups using side-by-side boxplots or bar plots.
+- Decide whether a statement about a plot is true, false, or cannot be known from the plot.
+
+*Not on the final:* writing `ggplot()` code.
+
+## Lecture 3B: Accessible Data Representations
+
+- Read a faceted plot and a plot with a legend, a title, and axis labels.
+- Explain what makes a plot easier to read for everyone: clear labels, a color palette that works for colorblind readers, and not relying on color alone.
+- Explain what alt text is, who uses it, and what good alt text for a plot includes (plot type, variables on the axes, ranges, and the main pattern).
+- Name other ways to represent data besides pictures: verbalization, sonification, and tactile representations.
+
+## Lectures 4A and 4B: Wrangling Variables
+
+- Explain the difference between the raw data and an aggregated summary (for example, one row per student versus one row per major).
+- Read a grouped summary table: say what the groups are and what each number summarizes.
+- Recognize that a study's results depend on wrangling decisions: which observations were kept or removed, and how new variables or categories were defined.
+
+*Not on the final:* writing `dplyr` code, the pipe, `if_else()`, `case_when()`.
+
+## Lecture 5A: Strings, Dates, and Factors
+
+**Strings**
+
+- Recognize problems that text data can have: the same category written in different ways (for example, different spelling, upper and lower case, or extra spaces), which makes one group look like several.
+- Explain why text has to be cleaned and made consistent before it is counted or summarized, and how skipping this step can change the results.
+- Explain in words what a regular expression is for: describing a pattern of text to find or replace.
+
+**Dates**
+
+- Explain why dates are hard to work with: the same date can be written in many ways (for example, 03/04/2026 can mean March 4 or April 3).
+- Recognize the ISO date format, YYYY-MM-DD, and explain why it is the standard for data: it has only one meaning and it sorts correctly.
+- Explain what UTC is and why time zones and Daylight Saving Time matter when times are stored, compared, or subtracted.
+- Explain why "exactly 24 hours later" and "the same time on the next day" are not always the same.
+
+**Factors**
+
+- Explain why the order of the categories matters in a table or plot, especially for an ordinal variable, and why alphabetical order is often not the right order.
+- Recognize common choices for ordering categories (by frequency, by the value of another variable, or by their natural order) and say which one makes a plot easier to read.
+- Explain what it means to combine rare categories into an "Other" category, and what information is lost.
+
+*Not on the final:* `stringr`, `lubridate`, and `forcats` code.
+
+## Lecture 5B: Wrangling Datasets
+
+- Recognize that a study may combine several data sets, and ask whether any observations were lost when they were combined.
+- Tell whether a small table is in long or wide format, and say what each row represents in each format.
+
+*Not on the final:* join, import, and pivot code.
+
+# After the midterm
+
+Most of the final exam comes from the lectures below.
+
+## Lecture 6A: Reproducible Workflows
+
+- Explain what it means for an analysis to be reproducible, and why it matters.
+- Describe the habits of a reproducible project: never edit raw data by hand, do all cleaning in code, use file paths that work on anyone's computer, and make sure the code runs from start to finish.
+- Explain the difference between the **host** of a data set (where you download it) and the **source** (who collected it), and why you should trace data back to its source.
+- Explain what a README and a codebook (data documentation) are for, and what a good one contains.
+- Recognize good and bad file names.
+- Describe in words how a team collaborates with Git and GitHub: commit, push, pull, what a merge conflict is, what an issue is, and what `.gitignore` is for.
+- Explain why a paper needs citations, and what an AI use statement is.
+
+*Not on the final:* Quarto, YAML, code chunk option, and citation syntax.
+
+## Lecture 7B: Sampling and Study Design
+
+**Sampling**
+
+- Identify the research question, the population, the sample, and a census in a description of a study.
+- Tell a sample statistic from a population parameter.
+- Identify the sampling method: convenience, simple random, cluster, or stratified sampling. Compare cluster and stratified sampling.
+- Identify possible sampling bias and non-response bias, and explain how each could change the results.
+- Decide whether a sample is representative, and to which population the results can be generalized.
+- Explain what ethical data collection requires.
+
+**Study design**
+
+- Explain why anecdotal evidence is weak evidence.
+- Tell an observational study from an experiment.
+- Identify the explanatory variable and the response variable.
+- Say whether two variables are associated or independent.
+- Identify a possible confounding variable and explain how it could create an association.
+- Explain why random assignment allows a causal conclusion and an observational study does not.
+- Tell random sampling (who is in the study, what we can generalize to) from random assignment (who gets the treatment, whether we can conclude causation).
+- Identify treatment and control groups, a placebo, the placebo effect, blinding, and double blinding.
+- Explain what blocking is and why it is used. Compare blocking and stratified sampling.
+- Describe the parts of an A/B test, what can go wrong in one, and the ethical questions it raises.
+- Recognize Simpson's paradox in a table: a relationship changes direction when a third variable is taken into account. Explain why it happens.
+- Design a simple randomized experiment for a research question.
+
+## Lecture 8A: Foundations of Inference: Probability
+
+- Match each symbol to what it means: $\bar{x}$ and $\mu$, $s$ and $\sigma$, $s^2$ and $\sigma^2$, $p$ and $\pi$.
+- Write the sample space of a random process, and list the outcomes in an event, a complement, a union, and an intersection.
+- Decide whether two events are mutually exclusive, and whether two processes are independent.
+- Explain the frequentist definition and the Bayesian definition of probability, and how each would answer the same question.
+- Use the rules of probability: probabilities are between 0 and 1, the complement rule, the addition rule, and the multiplication rule for independent events.
+- Define a random variable. Tell a discrete random variable from a continuous one.
+- Tell whether a random variable is a random observation, a random sample statistic, or a random population parameter.
+- Complete or read the probability distribution of a discrete random variable, knowing that the probabilities add up to 1.
+- For a continuous random variable, explain why the probability of a single value is 0 and why probability is the area under the curve. Find a probability as the area of a rectangle.
+- Calculate a conditional probability from a two-way table of counts.
+- Explain why $P(A \mid B)$ and $P(B \mid A)$ are different, with an example.
+- Translate between words and conditional probability notation, including statements about sample statistics and parameters such as $P(\bar{X} \le 7.5 \mid \mu = 8)$. Say what is treated as known or fixed.
+
+## Lecture 8B: Foundations of Inference: Normal Distribution
+
+- Describe a normal distribution by its mean and its spread, and say how the curve changes when either one changes.
+- Read the notation $N(\text{mean}, \text{standard deviation}^2)$, and check whether the second number is a variance or a standard deviation.
+- Explain that probability is the area under the normal curve. Match a probability statement, such as $P(X > 1200)$ or $P(1000 < X < 1200)$, to a shaded picture.
+- Use the 68-95-99.7 rule to find probabilities to the left of, to the right of, and between values.
+- Explain why $P(X = \text{one exact value}) = 0$.
+- Go backwards: given an area, find the value (for example, the middle 95%).
+- Calculate and interpret a z-score. Compare values from different distributions using z-scores.
+- Know that z-scores follow the standard normal distribution, $N(0, 1)$.
+
+## Lectures 9A and 9B: Frequentist Hypothesis Testing and Confidence Intervals
+
+**Hypothesis testing**
+
+- For a study, list possible explanations for a result, including random chance, and say how the study design rules some of them out.
+- Write the null and the alternative hypothesis in words and in symbols, using a parameter ($\pi$, $\mu$, or $\beta_1$).
+- Explain the logic of a frequentist test: assume the null hypothesis is true, ask how surprising the data would be, and reject the null hypothesis if the data would be very surprising.
+- Explain what a sampling distribution, a null sampling distribution, and a standard error are.
+- Define the p-value, and write it in conditional probability notation.
+- Find a p-value from a picture of the null sampling distribution or with the 68-95-99.7 rule, counting both tails.
+- Compare the p-value with the significance level $\alpha$ and write a conclusion in context: reject or fail to reject $H_0$.
+- Know the different ways to say the same thing: statistically significant, statistically discernible, convincing evidence against $H_0$.
+- Explain what a p-value is **not**: it is not the probability that the null hypothesis is true.
+- Explain why, in frequentist inference, we cannot make probability statements about a parameter.
+- Tell statistical significance from practical significance, and explain how a very large sample can make a tiny difference statistically significant.
+- Describe a Type I error and a Type II error in the context of a study, say which one could have been made, and discuss who is hurt by each.
+- Know that the probability of a Type I error is $\alpha$, and that a smaller $\alpha$ makes Type II errors more likely.
+
+**Confidence intervals**
+
+- Tell a point estimate from an interval estimate. Build an interval as estimate $\pm$ margin of error.
+- Interpret a confidence interval in context.
+- Explain what "95% confident" means: it describes the method over many samples, not one interval.
+- Decide whether statements about a confidence interval or a p-value are correct or not correct, and explain why.
+- Use a confidence interval to decide whether a value is plausible, and connect this to the result of a hypothesis test.
+- Explain what makes an interval wider or narrower: the confidence level and the sample size.
+- Decide to whom the conclusions of a study apply (scope of the conclusions).
+
+## Lectures 10A and 10B: Likelihood, Bayesian Hypothesis Testing, and Credible Intervals
+
+**Likelihood**
+
+- Tell whether a normal distribution describes a random observation, a random sample statistic, or a belief about a population parameter.
+- Compare two people's beliefs about a parameter from their distributions: who expects a larger value, and who is more certain.
+- Tell probability from likelihood: what is fixed, what varies, and whether the values add up to 1.
+- For a small number of coin flips, write the probability of the data in terms of $\pi$, and compare the likelihood of two values of $\pi$.
+- Explain what the maximum likelihood estimate is.
+- Describe what happens to the likelihood when there is more data.
+
+**Bayesian inference**
+
+- Name the three parts of Bayesian inference (prior, likelihood, posterior) and explain what each one represents.
+- Explain that the posterior is a compromise between the prior and the data, and that the weights depend on how certain each one is.
+- Predict how a posterior changes with a more certain or less certain prior, and with more data.
+- Explain why two people with different priors can reach different conclusions from the same data, and why this matters less with more data.
+- Find the probability of a statement about a parameter as an area under the prior or the posterior.
+- Carry out a Bayesian hypothesis test: state the hypotheses, find the prior and posterior probability of each, compare them, and write a conclusion in context.
+- Interpret a credible interval (the middle 95% of the posterior) in context.
+
+**Frequentist and Bayesian inference side by side**
+
+- Compare the two approaches: what the parameter is (a fixed number or a random variable), what probability means, whether a prior is used, and what is found ($P(\text{data} \mid \text{parameter})$ or $P(\text{parameter} \mid \text{data})$).
+- Explain the difference in meaning between a confidence interval and a credible interval, even when the numbers are almost the same.
+- Explain why a Bayesian test can give evidence **for** the null hypothesis, while a frequentist test can only reject or fail to reject it.
+- Analyze the same data both ways and say what each probability is about.
+
+## Lecture 11A: Simple Linear Regression (Frequentist)
+
+- Identify the response variable and the explanatory variable.
+- Name each part of the model $y_i = \beta_0 + \beta_1 x_i + \epsilon_i$. Tell the parameters $\beta_0$ and $\beta_1$ from the estimates $b_0$ and $b_1$.
+- Write the fitted equation from a table of estimates (the output of `tidy()`).
+- Calculate a predicted (expected) value from the fitted equation.
+- Interpret the slope in context.
+- Interpret the intercept in context, and decide whether it makes sense.
+- Explain what extrapolation is and why it is risky.
+- Calculate and interpret a residual. Say whether the point is above or below the line.
+- Explain what "least squares" means.
+- State the hypotheses for a slope ($H_0: \beta_1 = 0$), and use the p-value from the output to write a conclusion in context.
+- Interpret a confidence interval for a slope, and use whether it includes 0 as evidence about a relationship.
+- For a binary explanatory variable, interpret the intercept (the mean of one group) and the slope (the difference between the two group means).
+- Explain what centering the explanatory variable does: the intercept becomes the expected response at the average $x$, and the slope stays the same.
+- Decide whether a regression result supports a causal conclusion and to whom it can be generalized.
+
+## Lecture 11B: Simple Linear Regression (Bayesian)
+
+- Explain how the Bayesian view of the regression model differs: $\beta_0$, $\beta_1$, and $\sigma$ are random variables with a prior and a posterior.
+- Explain what $\sigma$ describes: how far a single observation typically is from the line.
+- Read a prior such as $N(100, 40^2)$ for a slope and say in words what it claims.
+- Explain why it is easier to set a prior for the centered intercept than for the usual intercept.
+- Explain what the posterior draws are: each row is one plausible line.
+- Compare prior lines and posterior lines, and say what the data changed.
+- Interpret the posterior mean of a slope in context.
+- Interpret a 95% posterior credible interval for a slope in context.
+- Explain that the posterior probability of a hypothesis is the proportion of posterior draws where it is true, and write a conclusion.
+- Interpret a Bayesian model with a binary explanatory variable.
+- Compare the confidence interval and the posterior credible interval for the same slope, and explain why they are similar when there is a lot of data.
+
+## Lecture 12A: Evaluating Models and Multiple Regression (Frequentist)
+
+**Is the model any good?**
+
+- Evaluate a model with three questions: how fair, how wrong, and how accurate?
+- *How fair:* ask how the data were collected, by whom and for what purpose, and who might be affected by the analysis.
+- *How wrong:* state the four assumptions (LINE: linearity, independence, normality, equal variance).
+- Judge independence by thinking about how the data were collected (clusters, time).
+- Read a plot of residuals against fitted values and a histogram of residuals, and say which assumption looks reasonable or violated.
+- Explain why a log transformation can help, and interpret a prediction after it is brought back to the original units.
+- *How accurate:* interpret the correlation $r$ (strength and direction of a linear relationship).
+- Calculate $b_1$ and $b_0$ from $r$, $s_x$, $s_y$, $\bar{x}$, and $\bar{y}$, and explain what the formulas tell us (for example, the slope has the same sign as $r$, and the line passes through $(\bar{x}, \bar{y})$).
+- Interpret $R^2$ as the proportion of the variability in the response explained by the model, and explain why "explains" does not mean "causes".
+- Tell a confidence interval for the average response from a prediction interval for a single new observation, and explain why the prediction interval is wider.
+
+**Multiple linear regression**
+
+- Write the fitted equation of a model with more than one explanatory variable, and calculate a predicted value.
+- Interpret each slope "holding the other variables constant".
+- Explain why a slope can change when another variable is added to the model.
+- Use p-values and confidence intervals for each slope.
+- Explain why the conclusions are still not causal.
+
+**Comparing models**
+
+- Explain why $R^2$ never goes down when a variable is added, and why adjusted $R^2$ is used to compare models.
+- Interpret RMSE as the typical size of a residual, in the units of the response.
+- Compare models using adjusted $R^2$ (higher is better) and RMSE (lower is better), and apply Occam's razor.
+- Explain overfitting, and why data are split into training and testing data before modeling.
+- Explain what it means when a model does much better on the training data than on the testing data.
+- Describe the idea of cross-validation.
+
+## Lecture 12B: Evaluating Models and Multiple Regression (Bayesian)
+
+- Explain that a Bayesian model is evaluated with the same three questions and makes the same LINE assumptions.
+- Explain the idea of a posterior predictive check: simulate data sets from plausible lines and compare them with the real data. Read a posterior predictive check plot.
+- Tell a credible interval for the average response from a posterior predictive interval for a single new observation, and explain why the second one is wider.
+- Describe how the accuracy of Bayesian predictions is judged: the typical prediction error, and how many observations fall inside their posterior predictive intervals.
+- Interpret posterior summaries of a Bayesian multiple regression model, holding the other variables constant.
+- Match each frequentist tool with its Bayesian counterpart (for example, a prediction interval and a posterior predictive interval).
+
+## Lecture 13A: Statistical Communication
+
+- Name the four qualities of good statistical communication: accurate, clear, honest about uncertainty, and respectful.
+- Explain a p-value in plain language to someone who has not taken statistics, and say what it does not mean.
+- Explain a confidence interval or a credible interval in plain language.
+- Restate a result using counts of people, and explain why a ratio alone ("twice the risk") can mislead.
+- Tell statistical significance from practical significance when describing a study to someone else.
+- For a real study, explain in plain language: who was studied and how they were chosen, how the study was designed, what was found, to whom it applies, and one limitation.
+- Explain how a single study fits into the way science builds evidence.
+- Judge whether a headline or a claim says more than the study found.
+
+## Lecture 14A: Logistic Regression
+
+**The model**
+
+- Recognize when the response is binary (yes or no), and explain why a straight line is the wrong model for it.
+- Convert between a probability and odds for simple values (for example, $\pi = 0.8$ is odds of 4, "4 to 1").
+- Know that a probability of 0.5 means odds of 1 and log-odds of 0, and that log-odds can be any number.
+- Write the logistic regression model, and describe the S-shaped curve it gives for $\pi$.
+- From the output, write the fitted equation on the log-odds scale.
+- Tell from the sign of a slope whether the probability goes up or down as $x$ increases.
+- Interpret $e^{b_1}$ (given to you) as the number the odds are multiplied by for a one-unit increase in $x$.
+- Interpret a predicted probability.
+- Use a confidence interval or a posterior credible interval for a slope to decide whether there is evidence of a relationship.
+- Interpret a model with more than one explanatory variable, holding the other variables constant, and explain why it is still not causal.
+
+**Evaluating the model**
+
+- Apply the three questions (fair, wrong, accurate) to a logistic regression model.
+- State its assumptions: a binary response, independent observations, and a linear relationship with the log-odds.
+- Turn predicted probabilities into yes or no classifications with a cutoff.
+- Read a confusion matrix and calculate accuracy, sensitivity, and specificity from it.
+- Explain why accuracy needs a baseline (for example, always predicting the more common outcome).
+- Explain what happens to sensitivity and specificity when the cutoff changes, and choose a cutoff by thinking about which mistake is worse.
+
+## Lecture 14B: Moving Beyond STAT 100
+
+- Explain why "correlation is not causation", using confounding.
+- Decide whether a study is an observational study or an experiment, and what kind of conclusion it supports.
+- Explain why fairness has to be asked about any model, including the AI tools you use, with an example of a model that harmed people.
+- Recognize that the same questions (how fair, how wrong, how accurate) apply to any model.
+- Describe what it means to be a careful consumer of statistics.
+
+*Not on the final:* the tools and courses mentioned in this lecture (SQL, APIs, web scraping, text analysis, and other kinds of models).
